@@ -1,0 +1,68 @@
+import { DiagnosticResult } from '@/types';
+
+export const diagnosticResults: DiagnosticResult[] = [
+  {
+    id: 'DX001',
+    patientId: 'P001',
+    patientName: 'Amira Benali',
+    condition: 'ST-Elevation Myocardial Infarction (STEMI)',
+    confidence: 94,
+    findings: [
+      { label: 'Troponin I', value: '12.4 ng/mL', severity: 'critical' },
+      { label: 'ST Elevation', value: 'Leads II, III, aVF', severity: 'critical' },
+      { label: 'BNP', value: '890 pg/mL', severity: 'warning' },
+      { label: 'Ejection Fraction', value: '35%', severity: 'critical' },
+    ],
+    recommendation: 'Immediate cardiac catheterization. Consider thrombolytics if cath lab delay >90min.',
+    analyzedAt: '2026-04-15T08:35:00Z',
+    aiModel: 'CardioNet v3.2',
+  },
+  {
+    id: 'DX002',
+    patientId: 'P005',
+    patientName: 'Nadia Cherif',
+    condition: 'Large Vessel Occlusion — Middle Cerebral Artery',
+    confidence: 91,
+    findings: [
+      { label: 'NIHSS Score', value: '18', severity: 'critical' },
+      { label: 'CT Perfusion', value: 'Large penumbra, small core', severity: 'warning' },
+      { label: 'Time from onset', value: '2.5 hours', severity: 'warning' },
+      { label: 'ASPECTS Score', value: '7', severity: 'warning' },
+    ],
+    recommendation: 'Within thrombectomy window. Activate neuro-interventional team immediately.',
+    analyzedAt: '2026-04-15T06:30:00Z',
+    aiModel: 'NeuroScan v2.1',
+  },
+  {
+    id: 'DX003',
+    patientId: 'P003',
+    patientName: 'Fatima Zohra Mebarki',
+    condition: 'Acute COPD Exacerbation with Respiratory Failure',
+    confidence: 88,
+    findings: [
+      { label: 'PaO2', value: '52 mmHg', severity: 'critical' },
+      { label: 'PaCO2', value: '68 mmHg', severity: 'critical' },
+      { label: 'pH', value: '7.28', severity: 'warning' },
+      { label: 'WBC', value: '14,200/μL', severity: 'warning' },
+    ],
+    recommendation: 'Continue mechanical ventilation. Start IV methylprednisolone and broad-spectrum antibiotics.',
+    analyzedAt: '2026-04-15T07:20:00Z',
+    aiModel: 'PulmoAI v1.8',
+  },
+  {
+    id: 'DX004',
+    patientId: 'P007',
+    patientName: 'Djamila Ferhat',
+    condition: 'Urosepsis with Multi-Organ Dysfunction',
+    confidence: 92,
+    findings: [
+      { label: 'Lactate', value: '6.8 mmol/L', severity: 'critical' },
+      { label: 'Procalcitonin', value: '18.5 ng/mL', severity: 'critical' },
+      { label: 'Creatinine', value: '3.2 mg/dL', severity: 'warning' },
+      { label: 'Platelet Count', value: '85,000/μL', severity: 'warning' },
+    ],
+    recommendation: 'Continue vasopressors and antibiotics. Monitor for DIC. Nephrology consult for possible dialysis.',
+    analyzedAt: '2026-04-15T05:30:00Z',
+    aiModel: 'SepsisDetect v4.0',
+  },
+];

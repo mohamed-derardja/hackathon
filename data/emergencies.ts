@@ -1,0 +1,56 @@
+import { Emergency } from '@/types';
+
+export const emergencies: Emergency[] = [
+  {
+    id: 'EMG-001',
+    type: 'Cardiac Arrest',
+    location: 'ER-01',
+    severity: 'critical',
+    patientId: 'P001',
+    patientName: 'Amira Benali',
+    assignedTeam: ['Dr. Karim Bouzid', 'Nurse Fatima', 'Nurse Yacine'],
+    startedAt: '2026-04-15T08:30:00Z',
+    status: 'active',
+    timeline: [
+      { time: '08:30', description: 'Patient arrived via ambulance, unresponsive', status: 'resolved' },
+      { time: '08:32', description: 'CPR initiated, defibrillator charged', status: 'resolved' },
+      { time: '08:35', description: 'First shock delivered, rhythm check', status: 'resolved' },
+      { time: '08:38', description: 'ROSC achieved, intubation in progress', status: 'in-progress' },
+      { time: '08:45', description: 'Transfer to ICU pending', status: 'pending' },
+    ],
+  },
+  {
+    id: 'EMG-002',
+    type: 'Anaphylactic Shock',
+    location: 'ER-02',
+    severity: 'critical',
+    patientId: 'P010',
+    patientName: 'Mourad Ziani',
+    assignedTeam: ['Dr. Samira Boudiaf', 'Nurse Amina'],
+    startedAt: '2026-04-15T13:10:00Z',
+    status: 'active',
+    timeline: [
+      { time: '13:10', description: 'Patient presented with severe allergic reaction', status: 'resolved' },
+      { time: '13:12', description: 'Epinephrine 0.3mg IM administered', status: 'resolved' },
+      { time: '13:15', description: 'IV access established, fluids running', status: 'in-progress' },
+      { time: '13:20', description: 'Monitoring for biphasic reaction', status: 'pending' },
+    ],
+  },
+  {
+    id: 'EMG-003',
+    type: 'Septic Shock',
+    location: 'ICU-04',
+    severity: 'critical',
+    patientId: 'P007',
+    patientName: 'Djamila Ferhat',
+    assignedTeam: ['Dr. Rachid Taleb', 'Nurse Kamel', 'Nurse Souad'],
+    startedAt: '2026-04-15T05:00:00Z',
+    status: 'active',
+    timeline: [
+      { time: '05:00', description: 'Admitted with fever 39.8C, hypotension', status: 'resolved' },
+      { time: '05:15', description: 'Blood cultures drawn, broad-spectrum antibiotics started', status: 'resolved' },
+      { time: '06:00', description: 'Vasopressors initiated for persistent hypotension', status: 'resolved' },
+      { time: '08:00', description: 'Lactate trending down, urine output improving', status: 'in-progress' },
+    ],
+  },
+];
