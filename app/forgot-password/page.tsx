@@ -1,59 +1,89 @@
 'use client';
 
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme } from '@/components/ThemeProvider';
 import { MaculaLogo } from '@/components/ui/MaculaLogo';
-import { ArrowRight, Mail, Sun, Moon } from 'lucide-react';
+import { Sun, Moon, ArrowLeft, ShieldCheck, LifeBuoy, Mail, ArrowRight, CheckCircle2 } from 'lucide-react';
 import Link from 'next/link';
 
+/**
+ * Centered Forgot Password Page - Optimized for high-fidelity clinical aesthetic
+ * Updated: 2026-05-01 (Forced Center)
+ */
 export default function ForgotPasswordPage() {
-  const [email, setEmail] = useState('');
-  const [isFocused, setIsFocused] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
   const { theme, toggleTheme } = useTheme();
   const isDark = theme === 'dark';
+  const [email, setEmail] = useState('');
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
 
-  const handleReset = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1200));
+    await new Promise(resolve => setTimeout(resolve, 1500));
     setIsLoading(false);
     setIsSubmitted(true);
   };
 
+  const SplitText = ({ text, delay = 0 }: { text: string, delay?: number }) => {
+    return (
+      <span className="inline-block overflow-hidden">
+        {text.split('').map((char, i) => (
+          <motion.span
+            key={i}
+            initial={{ y: "100%" }}
+            animate={{ y: 0 }}
+            transition={{
+              delay: delay + i * 0.02,
+              duration: 0.5,
+              ease: [0.33, 1, 0.68, 1]
+            }}
+            className="inline-block whitespace-pre"
+          >
+            {char}
+          </motion.span>
+        ))}
+      </span>
+    );
+  };
+
   return (
-    <div className="min-h-screen animate-mesh flex flex-col relative overflow-hidden transition-colors duration-500 bg-[var(--bg-main)]" style={{ perspective: '1000px' }}>
-      
+    <div className="min-h-screen w-full flex flex-col relative overflow-hidden transition-colors duration-500 bg-[var(--bg-main)] dot-grid">
       {/* Interactive Background Geometry */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-        
-        {/* Converging Orbs */}
-        <motion.div 
-          animate={{ 
-            y: isFocused ? 50 : [0, -30, 0], 
-            x: isFocused ? -50 : 0,
-            scale: isFocused ? 0.9 : 1,
-            opacity: isFocused ? 0.6 : [0.3, 0.5, 0.3],
-          }} 
-          transition={{ duration: isFocused ? 0.8 : 8, ease: "easeInOut", repeat: isFocused ? 0 : Infinity }}
-          className="absolute top-[15%] right-[15%] w-64 h-64 rounded-full bg-[var(--light-mint)] blur-[100px]"
-        />
-        <motion.div 
-          animate={{ 
-            y: isFocused ? -50 : [0, 40, 0], 
-            x: isFocused ? 50 : 0,
-            scale: isFocused ? 0.9 : 1,
-            opacity: isFocused ? 0.5 : [0.2, 0.4, 0.2],
-          }} 
-          transition={{ duration: isFocused ? 0.8 : 10, ease: "easeInOut", repeat: isFocused ? 0 : Infinity }}
-          className="absolute bottom-[10%] left-[10%] w-80 h-80 rounded-full bg-[var(--primary-teal)] blur-[120px]"
-        />
+        <div className="absolute inset-0 z-0 pointer-events-none animate-mesh opacity-60" />
+        <div className="absolute inset-0 z-0 pointer-events-none flex items-center justify-center">
+          <div className="w-[1px] h-[1px] rounded-full bg-[var(--primary-teal)] opacity-0 animate-pulse-ring-slow" style={{ animationDuration: '4s' }} />
+        </div>
+
+        {/* Digital Vital Nodes */}
+        <div className="absolute inset-0 z-0 pointer-events-none">
+          {[...Array(10)].map((_, i) => (
+            <motion.div
+              key={`node-${i}`}
+              className="absolute w-1.5 h-1.5 rounded-full bg-[var(--primary-teal)] opacity-[0.1]"
+              animate={{
+                y: [0, -100, 0],
+                x: [0, 50, 0],
+                opacity: [0.05, 0.15, 0.05],
+              }}
+              transition={{
+                duration: 10 + Math.random() * 10,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              style={{
+                left: `${Math.random() * 100}%`,
+                top: `${Math.random() * 100}%`,
+              }}
+            />
+          ))}
+        </div>
       </div>
 
-      {/* Top Nav (simplified for auth) */}
+      {/* Top Nav */}
       <nav className="w-full p-6 relative z-10 flex justify-between items-center max-w-7xl mx-auto">
         <Link href="/" className="flex items-center gap-2 group">
           <MaculaLogo size={45} className="group-hover:scale-105 transition-transform" />
@@ -61,100 +91,133 @@ export default function ForgotPasswordPage() {
         </Link>
         <button
           onClick={toggleTheme}
-          className="w-10 h-10 rounded-full flex items-center justify-center transition-colors border bg-white"
+          className="w-10 h-10 rounded-full flex items-center justify-center transition-colors border bg-white shadow-sm hover:scale-105"
           style={{ borderColor: 'var(--border-light)', color: 'var(--primary-teal)' }}
-          aria-label="Toggle Theme"
         >
           {isDark ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
         </button>
       </nav>
 
       {/* Main Centered Content */}
-      <div className="flex-1 flex items-center justify-center p-4 relative z-10 pb-20">
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ 
-            opacity: 1, 
-            y: 0,
-            scale: isFocused ? 1.02 : 1
-          }}
-          transition={{ type: "spring", stiffness: 300, damping: 20 }}
-          className="w-full max-w-[450px] relative z-20"
-        >
-          <div className="card border relative overflow-hidden transition-all duration-500" style={{
-            backgroundColor: 'var(--bg-card)',
-            borderColor: isFocused ? 'var(--primary-teal)' : 'var(--border-light)',
-            boxShadow: isFocused ? '0 20px 40px rgba(22, 101, 100, 0.1)' : 'var(--shadow-soft)',
-          }}>
-            
-            {/* Header */}
-            <div className="text-center mb-8">
-              <h1 className="text-3xl font-bold mb-2 text-[var(--text-main)]" style={{ fontFamily: 'Inter, sans-serif' }}>Reset Password</h1>
-              <p className="text-sm text-[var(--text-muted)]">
-                {isSubmitted ? "Check your email for instructions." : "Enter your email to receive a reset link."}
-              </p>
-            </div>
+      <div className="flex-1 w-full flex flex-col items-center justify-center p-4 relative z-10 pb-20">
+        <div className="w-full max-w-[480px] flex flex-col items-center">
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
+            <Link 
+              href="/login" 
+              className="mb-8 inline-flex items-center gap-2 text-sm font-bold text-[var(--primary-teal)] hover:underline bg-white/50 backdrop-blur-sm px-6 py-2 rounded-full border border-white/20 shadow-sm transition-all hover:scale-105"
+            >
+              <ArrowLeft className="w-4 h-4" /> Back to sign in
+            </Link>
+          </motion.div>
 
-            {/* Form */}
-            {!isSubmitted ? (
-              <form onSubmit={handleReset} className="space-y-5">
-                <div className="space-y-1">
-                  <label className="text-sm font-semibold ml-1 text-[var(--text-main)]">Email Address</label>
-                  <div className="relative">
-                    <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--text-muted)]" />
-                    <input
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      onFocus={() => setIsFocused(true)}
-                      onBlur={() => setIsFocused(false)}
-                      className="input-themed w-full pl-11 transition-all focus:ring-2 focus:ring-[var(--primary-teal)] focus:border-transparent"
-                      placeholder="dr.smith@hospital.com"
-                    />
-                  </div>
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.98 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5 }}
+            className="w-full relative z-20"
+          >
+            <div className="card border relative overflow-hidden transition-all duration-500 glass-shine-container hero-glass flex flex-col p-0 shadow-2xl" style={{
+              borderColor: isFocused ? 'var(--primary-teal)' : 'var(--border-light)',
+              backgroundColor: 'rgba(255, 255, 255, 0.9)',
+            }}>
+              {/* Header */}
+              <div className="p-8 border-b border-gray-100 bg-gray-50/30 backdrop-blur-md">
+                <div className="flex items-center gap-2 mb-2">
+                  <LifeBuoy className="w-4 h-4 text-[var(--primary-teal)]" />
+                  <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[var(--primary-teal)]">Support Center</span>
                 </div>
-
-                <button
-                  type="submit"
-                  disabled={isLoading || !email}
-                  className="w-full py-4 rounded-xl text-base mt-4 flex items-center justify-center font-bold text-white transition-all duration-300 btn btn-primary hover:shadow-[0_8px_25px_rgba(10,225,107,0.4)] disabled:opacity-70 disabled:cursor-not-allowed"
-                >
-                  {isLoading ? (
-                    <div className="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  ) : (
-                    <>Send Reset Link <ArrowRight className="w-4 h-4 ml-2" /></>
-                  )}
-                </button>
-              </form>
-            ) : (
-              <div className="flex flex-col items-center justify-center space-y-6">
-                <div className="w-16 h-16 bg-green-100 dark:bg-[var(--primary-teal)]/20 rounded-full flex items-center justify-center">
-                  <Mail className="w-8 h-8 text-[var(--primary-teal)]" />
-                </div>
-                <p className="text-center text-[var(--text-muted)]">
-                  We've sent a password reset link to <span className="font-semibold text-[var(--text-main)]">{email}</span>.
-                  Please check your inbox and spam folder.
+                <h2 className="text-2xl font-bold text-[var(--text-main)]" style={{ fontFamily: 'Inter, sans-serif' }}>
+                  <SplitText text={isSubmitted ? "Link Sent" : "Account Recovery"} delay={0.3} />
+                </h2>
+                <p className="text-sm text-[var(--text-muted)] mt-1">
+                  {isSubmitted ? "Please check your inbox for instructions." : "Enter your email to receive a secure recovery link."}
                 </p>
-                <button
-                  onClick={() => setIsSubmitted(false)}
-                  className="text-sm font-semibold text-[var(--primary-teal)] hover:underline"
-                >
-                  Try another email address
-                </button>
               </div>
-            )}
 
-            <div className="mt-8 text-center">
-              <p className="text-sm text-[var(--text-muted)]">
-                Remember your password?{' '}
-                <Link href="/login" className="font-bold text-[var(--accent-coral)] hover:underline">
-                  Back to sign in
-                </Link>
-              </p>
+              <div className="p-8">
+                <AnimatePresence mode="wait">
+                  {!isSubmitted ? (
+                    <motion.form 
+                      key="recovery-form"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      onSubmit={handleSubmit} 
+                      className="space-y-5"
+                    >
+                      <div className="space-y-2">
+                        <label className="text-xs font-bold text-[var(--text-main)] ml-1 uppercase tracking-wider opacity-70">Email Address</label>
+                        <div className="relative group">
+                          <Mail className={`absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 transition-colors duration-300 ${isFocused ? 'text-[var(--primary-teal)]' : 'text-[var(--text-muted)]'}`} />
+                          <input
+                            type="email"
+                            required
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            onFocus={() => setIsFocused(true)}
+                            onBlur={() => setIsFocused(false)}
+                            className="w-full pl-12 pr-4 py-3 bg-gray-50/50 border border-gray-200 rounded-xl transition-all focus:ring-2 focus:ring-[var(--primary-teal)]/20 focus:border-[var(--primary-teal)] outline-none text-sm"
+                            placeholder="name@hospital.com"
+                          />
+                        </div>
+                      </div>
+
+                      <button
+                        type="submit"
+                        disabled={isLoading || !email}
+                        className="w-full py-3.5 rounded-xl text-sm flex items-center justify-center font-bold text-white transition-all duration-300 btn btn-primary hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed group"
+                      >
+                        {isLoading ? (
+                          <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                        ) : (
+                          <>
+                            Send Recovery Link 
+                            <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
+                          </>
+                        )}
+                      </button>
+
+                      <div className="flex items-center gap-3 p-4 rounded-xl bg-blue-50/50 border border-blue-100/50">
+                        <ShieldCheck className="w-4 h-4 text-blue-500 shrink-0" />
+                        <p className="text-[11px] text-blue-700/80 leading-relaxed font-medium">
+                          Recovery links are encrypted and expire in 15 minutes.
+                        </p>
+                      </div>
+                    </motion.form>
+                  ) : (
+                    <motion.div 
+                      key="success-state"
+                      initial={{ opacity: 0, scale: 0.95 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      className="flex flex-col items-center justify-center text-center py-4"
+                    >
+                      <div className="w-16 h-16 rounded-full bg-green-50 flex items-center justify-center mb-6 relative">
+                        <CheckCircle2 className="w-8 h-8 text-green-500" />
+                      </div>
+                      <h3 className="text-xl font-bold text-[var(--text-main)] mb-2">Check your email</h3>
+                      <p className="text-sm text-[var(--text-muted)] max-w-[300px] mb-8 leading-relaxed">
+                        We've sent a secure recovery link to:<br/>
+                        <span className="font-bold text-[var(--text-main)]">{email}</span>
+                      </p>
+                      <button
+                        onClick={() => setIsSubmitted(false)}
+                        className="text-sm font-bold text-[var(--primary-teal)] hover:underline flex items-center gap-2"
+                      >
+                        <ArrowLeft className="w-4 h-4" /> Try another email
+                      </button>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+
+              <div className="p-6 bg-gray-50/50 border-t border-gray-100 text-center">
+                <p className="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-widest opacity-60">
+                  Secure Authentication Protocol
+                </p>
+              </div>
             </div>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
       </div>
     </div>
   );

@@ -99,13 +99,13 @@ export default function LoginPage() {
   };
 
   return (
-    <div 
+    <div
       onMouseMove={handleMouseMove}
       onMouseLeave={() => { mouseX.set(0); mouseY.set(0); }}
       className="min-h-screen flex flex-col relative overflow-hidden transition-colors duration-500 bg-[var(--bg-main)] dot-grid"
       style={{ perspective: '1200px' }}
     >
-      
+
       {/* Interactive Background Geometry */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         {/* Animated Mesh Gradient Background */}
@@ -142,7 +142,7 @@ export default function LoginPage() {
             />
           ))}
         </div>
-        
+
         {/* Organic Floating Bubbles */}
         <div className="absolute inset-0 z-0 pointer-events-none">
           {[...Array(6)].map((_, i) => (
@@ -174,23 +174,23 @@ export default function LoginPage() {
         </div>
 
         {/* Converging Orbs when password focused */}
-        <motion.div 
-          animate={{ 
-            y: isPasswordFocused ? 50 : [0, -30, 0], 
+        <motion.div
+          animate={{
+            y: isPasswordFocused ? 50 : [0, -30, 0],
             x: isPasswordFocused ? -50 : 0,
             scale: isPasswordFocused ? 0.9 : 1,
             opacity: isPasswordFocused ? 0.6 : [0.3, 0.5, 0.3],
-          }} 
+          }}
           transition={{ duration: isPasswordFocused ? 0.8 : 8, ease: "easeInOut", repeat: isPasswordFocused ? 0 : Infinity }}
           className="absolute top-[15%] right-[15%] w-64 h-64 rounded-full bg-[var(--light-mint)] blur-[100px]"
         />
-        <motion.div 
-          animate={{ 
-            y: isPasswordFocused ? -50 : [0, 40, 0], 
+        <motion.div
+          animate={{
+            y: isPasswordFocused ? -50 : [0, 40, 0],
             x: isPasswordFocused ? 50 : 0,
             scale: isPasswordFocused ? 0.9 : 1,
             opacity: isPasswordFocused ? 0.5 : [0.2, 0.4, 0.2],
-          }} 
+          }}
           transition={{ duration: isPasswordFocused ? 0.8 : 10, ease: "easeInOut", repeat: isPasswordFocused ? 0 : Infinity }}
           className="absolute bottom-[10%] left-[10%] w-80 h-80 rounded-full bg-[var(--primary-teal)] blur-[120px]"
         />
@@ -215,10 +215,10 @@ export default function LoginPage() {
       {/* Main Centered Content */}
       <div className="flex-1 flex items-center justify-center p-4 relative z-10 pb-20">
         {/* 3D Tilt Wrapper for the card */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
-          animate={{ 
-            opacity: 1, 
+          animate={{
+            opacity: 1,
             y: 0,
             scale: isPasswordFocused ? 1.02 : 1
           }}
@@ -231,7 +231,7 @@ export default function LoginPage() {
             boxShadow: isPasswordFocused ? '0 25px 50px rgba(9, 108, 185, 0.15)' : 'var(--shadow-soft)',
             transform: 'translateZ(20px)'
           }}>
-            
+
             {/* Header */}
             <div className="text-center mb-8">
               <h1 className="text-3xl font-bold mb-2 text-[var(--text-main)]" style={{ fontFamily: 'Inter, sans-serif' }}>
@@ -250,9 +250,8 @@ export default function LoginPage() {
                     key={role.id}
                     type="button"
                     onClick={() => setSelectedRole(role.id)}
-                    className={`relative p-3 rounded-xl border flex flex-col items-center justify-center gap-2 transition-all ${
-                      isSelected ? `border-[var(--primary-teal)] ${role.bg} shadow-sm` : 'border-[var(--border-light)] hover:bg-[#F9FBFD]'
-                    }`}
+                    className={`relative p-3 rounded-xl border flex flex-col items-center justify-center gap-2 transition-all ${isSelected ? `border-[var(--primary-teal)] ${role.bg} shadow-sm` : 'border-[var(--border-light)] hover:bg-[#F9FBFD]'
+                      }`}
                   >
                     <Icon className={`w-5 h-5 ${isSelected ? role.color : 'text-[var(--text-muted)]'}`} />
                     <span className={`text-xs font-semibold ${isSelected ? role.color : 'text-[var(--text-muted)]'}`}>
