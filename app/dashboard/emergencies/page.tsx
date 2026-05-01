@@ -14,9 +14,9 @@ export default function EmergenciesPage() {
       title="Emergency Management"
       subtitle={`${active.length} active emergencies requiring attention`}
       actions={
-        <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F47C62]/10 border border-[#F47C62]/20 animate-pulse shadow-sm">
-          <AlertTriangle className="w-4 h-4 text-[#F47C62]" />
-          <span className="text-xs font-bold text-[#F47C62]">{active.length} ACTIVE</span>
+        <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0ae16b]/10 border border-[#0ae16b]/20 animate-pulse shadow-sm">
+          <AlertTriangle className="w-4 h-4 text-[#0ae16b]" />
+          <span className="text-xs font-bold text-[#0ae16b]">{active.length} ACTIVE</span>
         </div>
       }
     >

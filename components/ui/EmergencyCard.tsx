@@ -17,7 +17,7 @@ export function EmergencyCard({ emergency, index = 0 }: EmergencyCardProps) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: index * 0.1 }}
-      className={`card p-6 ${emergency.status === 'active' ? 'border-[#F47C62] bg-[#F47C62]/5' : 'border-[var(--border-light)]'}`}
+      className={`card p-6 ${emergency.status === 'active' ? 'border-[#0ae16b] bg-[#0ae16b]/5' : 'border-[var(--border-light)]'}`}
       style={{ boxShadow: emergency.status === 'active' ? '0 10px 30px rgba(244, 124, 98, 0.15)' : 'var(--shadow-soft)' }}
     >
       <div className="flex items-start justify-between mb-4">

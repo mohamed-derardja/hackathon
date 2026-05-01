@@ -59,7 +59,7 @@ export default function MedicalRecordsPage() {
                 <div className="flex items-center gap-3">
                   <div className={`w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
                     patient.gender === 'F'
-                      ? 'bg-[#F47C62]/10 text-[#F47C62]'
+                      ? 'bg-[#0ae16b]/10 text-[#0ae16b]'
                       : 'bg-[var(--primary-teal)]/10 text-[var(--primary-teal)]'
                   }`}>
                     {patient.name.split(' ').map(n => n[0]).slice(0, 2).join('')}
@@ -93,7 +93,7 @@ export default function MedicalRecordsPage() {
                     <div className="flex items-center gap-4">
                       <div className={`w-16 h-16 rounded-2xl flex items-center justify-center text-lg font-bold ${
                         selectedPatient.gender === 'F'
-                          ? 'bg-[#F47C62]/10 text-[#F47C62]'
+                          ? 'bg-[#0ae16b]/10 text-[#0ae16b]'
                           : 'bg-[var(--primary-teal)]/10 text-[var(--primary-teal)]'
                       }`}>
                         {selectedPatient.name.split(' ').map(n => n[0]).slice(0, 2).join('')}
@@ -117,7 +117,7 @@ export default function MedicalRecordsPage() {
                 {/* Vitals */}
                 <div className="card border p-6 bg-white shadow-sm">
                   <h3 className="text-sm font-bold text-[var(--text-main)] mb-4 flex items-center gap-2">
-                    <Heart className="w-4 h-4 text-[#F47C62]" /> Current Vital Signs
+                    <Heart className="w-4 h-4 text-[#0ae16b]" /> Current Vital Signs
                   </h3>
                   <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
                     {[
@@ -141,12 +141,12 @@ export default function MedicalRecordsPage() {
                 {/* Allergies & Medical History */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {/* Allergies — with alert */}
-                  <div className={`card p-6 border shadow-sm ${selectedPatient.allergies.length > 0 ? 'bg-[#F47C62]/5 border-[#F47C62]/30' : 'bg-white border-[var(--border-light)]'}`}>
+                  <div className={`card p-6 border shadow-sm ${selectedPatient.allergies.length > 0 ? 'bg-[#0ae16b]/5 border-[#0ae16b]/30' : 'bg-white border-[var(--border-light)]'}`}>
                     <h3 className="text-sm font-bold text-[var(--text-main)] mb-3 flex items-center gap-2">
-                      <AlertTriangle className={`w-4 h-4 ${selectedPatient.allergies.length > 0 ? 'text-[#F47C62]' : 'text-[var(--text-muted)]'}`} />
+                      <AlertTriangle className={`w-4 h-4 ${selectedPatient.allergies.length > 0 ? 'text-[#0ae16b]' : 'text-[var(--text-muted)]'}`} />
                       Known Allergies
                       {selectedPatient.allergies.length > 0 && (
-                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#F47C62]/10 text-[#F47C62] font-bold">
+                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#0ae16b]/10 text-[#0ae16b] font-bold">
                           ⚠ ALERT
                         </span>
                       )}
@@ -154,9 +154,9 @@ export default function MedicalRecordsPage() {
                     {selectedPatient.allergies.length > 0 ? (
                       <div className="space-y-2">
                         {selectedPatient.allergies.map(allergy => (
-                          <div key={allergy} className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white border border-[#F47C62]/20">
-                            <Shield className="w-3.5 h-3.5 text-[#F47C62]" />
-                            <span className="text-sm font-bold text-[#F47C62]">{allergy}</span>
+                          <div key={allergy} className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white border border-[#0ae16b]/20">
+                            <Shield className="w-3.5 h-3.5 text-[#0ae16b]" />
+                            <span className="text-sm font-bold text-[#0ae16b]">{allergy}</span>
                           </div>
                         ))}
                       </div>

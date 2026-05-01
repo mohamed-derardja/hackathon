@@ -31,8 +31,8 @@ const lightTooltipStyle = {
 };
 
 // Colors for the charts
-const CH_TEAL = '#166564';
-const CH_CORAL = '#F47C62';
+const CH_TEAL = '#096cb9';
+const CH_CORAL = '#0ae16b';
 const CH_GREEN = '#10b981';
 const CH_MUTED = '#94a3b8';
 

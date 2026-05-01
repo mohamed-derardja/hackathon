@@ -9,8 +9,8 @@ const config: Config = {
     extend: {
       colors: {
         macula: {
-          teal: '#0D6B6E',
-          coral: '#F4845F',
+          teal: '#096cb9',
+          coral: '#0ae16b',
           cloud: '#F9FBFD',
           surface: '#FFFFFF',
           mint: '#A7D2CB',

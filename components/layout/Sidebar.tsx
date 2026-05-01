@@ -13,7 +13,7 @@ import {
 
 const navItems = [
   { label: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
-  { label: 'Patients', path: '/patients', icon: Users, badge: 15 },
+  { label: 'Patients', path: '/dashboard/patients', icon: Users, badge: 15 },
   { label: 'Medical Records', path: '/dashboard/records', icon: FileText },
   { label: 'Triage', path: '/dashboard/triage', icon: ClipboardList },
   { label: 'Emergencies', path: '/dashboard/emergencies', icon: AlertTriangle, badge: 3 },
@@ -117,7 +117,7 @@ export function Sidebar({ onNavigate }: SidebarProps) {
           whileTap={{ scale: 0.98 }}
           className="flex items-center gap-3 px-3 py-2.5 rounded-xl border border-[var(--border-light)] hover:bg-[#F4F9F9] hover:border-[var(--primary-teal)]/20 transition-all cursor-pointer group"
         >
-          <div className="w-9 h-9 rounded-full flex items-center justify-center shadow-sm" style={{ background: 'linear-gradient(135deg, var(--primary-teal), #0D4544)' }}>
+          <div className="w-9 h-9 rounded-full flex items-center justify-center shadow-sm" style={{ background: 'linear-gradient(135deg, var(--primary-teal), #19CAD9)' }}>
             <span className="text-white font-bold text-[10px]">Dr.</span>
           </div>
           <div className="flex-1 min-w-0">

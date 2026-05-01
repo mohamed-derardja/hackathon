@@ -140,7 +140,7 @@ export function AICameraModal({ isOpen, onClose, onAnalysisComplete }: AICameraM
           <div className="relative flex-1 bg-[#1A252E] min-h-[400px] md:min-h-[500px] overflow-hidden flex items-center justify-center">
             {error ? (
               <div className="text-center p-6 text-white max-w-md">
-                <AlertTriangle className="w-12 h-12 text-[#F47C62] mx-auto mb-4" />
+                <AlertTriangle className="w-12 h-12 text-[#0ae16b] mx-auto mb-4" />
                 <p className="text-lg font-semibold mb-2">Camera Access Error</p>
                 <p className="text-sm text-white/60 mb-6">{error}</p>
                 <button

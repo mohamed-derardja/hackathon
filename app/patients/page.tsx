@@ -27,10 +27,10 @@ const filterColors: Record<string, { bg: string; text: string; border: string; a
     activeBg: 'bg-[var(--text-main)] text-white'
   },
   critical: { 
-    bg: 'bg-[#F47C62]/10', 
-    text: 'text-[#F47C62]', 
-    border: 'border-[#F47C62]/20',
-    activeBg: 'bg-[#F47C62] text-white'
+    bg: 'bg-[#0ae16b]/10', 
+    text: 'text-[#0ae16b]', 
+    border: 'border-[#0ae16b]/20',
+    activeBg: 'bg-[#0ae16b] text-white'
   },
   severe: { 
     bg: 'bg-amber-500/10', 
@@ -141,7 +141,7 @@ export default function PatientsPage() {
               </p>
             </div>
             <div className={`w-2.5 h-2.5 rounded-full ${
-              level === 'critical' ? 'bg-[#F47C62]' :
+              level === 'critical' ? 'bg-[#0ae16b]' :
               level === 'severe' ? 'bg-amber-500' :
               level === 'moderate' ? 'bg-[var(--primary-teal)]' : 'bg-green-500'
             } ${level === 'critical' ? 'animate-pulse' : ''}`} />

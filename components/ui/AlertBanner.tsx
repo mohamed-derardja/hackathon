@@ -13,12 +13,12 @@ interface AlertBannerProps {
 
 const variantConfig = {
   critical: {
-    bg: 'bg-[#F47C62]/8',
-    border: 'border-[#F47C62]/25',
-    text: 'text-[#F47C62]',
+    bg: 'bg-[#0ae16b]/8',
+    border: 'border-[#0ae16b]/25',
+    text: 'text-[#0ae16b]',
     icon: AlertTriangle,
     glow: '0 0 30px rgba(244, 124, 98, 0.08)',
-    iconBg: 'bg-[#F47C62]/15',
+    iconBg: 'bg-[#0ae16b]/15',
   },
   warning: {
     bg: 'bg-amber-500/8',
@@ -62,7 +62,7 @@ export function AlertBanner({ title, message, variant = 'critical', dismissible 
             <span className="text-sm opacity-75 ml-2">{message}</span>
           </div>
           {variant === 'critical' && (
-            <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#F47C62]/15 text-[#F47C62] animate-pulse hidden sm:inline-block flex-shrink-0">
+            <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#0ae16b]/15 text-[#0ae16b] animate-pulse hidden sm:inline-block flex-shrink-0">
               URGENT
             </span>
           )}

@@ -55,7 +55,7 @@ export default function DiagnosticsPage() {
         <StatCard
           label="Critical Findings"
           value={results.filter(r => r.findings.some(f => f.severity === 'critical')).length}
-          icon={<Shield className="w-5 h-5 text-[#F47C62]" />}
+          icon={<Shield className="w-5 h-5 text-[#0ae16b]" />}
           variant="critical"
         />
       </div>

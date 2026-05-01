@@ -63,7 +63,7 @@ export function VitalSignsMonitor({ heartRate, label = 'ECG Monitor' }: VitalSig
       // Draw main dot
       ctx.beginPath();
       ctx.arc(x % width, y, 1.8, 0, Math.PI * 2);
-      ctx.fillStyle = heartRate > 120 ? '#F47C62' : '#2DD4BF';
+      ctx.fillStyle = heartRate > 120 ? '#0ae16b' : '#2DD4BF';
       ctx.fill();
 
       // Sweeping clear line
@@ -113,9 +113,9 @@ export function VitalSignsMonitor({ heartRate, label = 'ECG Monitor' }: VitalSig
           </div>
         </div>
         <div className="flex items-center gap-3">
-          <Heart className={`w-4 h-4 ${heartRate > 120 ? 'text-[#F47C62] animate-pulse' : 'text-[#2DD4BF]'}`} />
+          <Heart className={`w-4 h-4 ${heartRate > 120 ? 'text-[#0ae16b] animate-pulse' : 'text-[#2DD4BF]'}`} />
           <div className="text-right">
-            <span className={`text-3xl font-bold font-mono ${heartRate > 120 ? 'text-[#F47C62] animate-pulse' : 'text-[#2DD4BF]'}`}>
+            <span className={`text-3xl font-bold font-mono ${heartRate > 120 ? 'text-[#0ae16b] animate-pulse' : 'text-[#2DD4BF]'}`}>
               {currentBpm}
             </span>
             <span className="text-[10px] text-[#2DD4BF]/50 font-bold ml-1">BPM</span>

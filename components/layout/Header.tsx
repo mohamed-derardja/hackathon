@@ -77,7 +77,7 @@ export function Header({ onMenuToggle }: HeaderProps) {
           className={`hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold border ${
             isOnline 
               ? 'bg-[var(--light-mint)] text-[var(--primary-teal)] border-[var(--primary-teal)]/20' 
-              : 'bg-[#F47C62]/10 text-[#F47C62] border-[#F47C62]/20'
+              : 'bg-[#0ae16b]/10 text-[#0ae16b] border-[#0ae16b]/20'
           }`}
         >
           {isOnline ? <Wifi className="w-3.5 h-3.5" /> : <WifiOff className="w-3.5 h-3.5" />}
@@ -110,7 +110,7 @@ export function Header({ onMenuToggle }: HeaderProps) {
 
         {/* Logout */}
         <Link href="/">
-          <button className="p-2 rounded-xl hover:bg-[#F47C62]/10 hover:text-[#F47C62] transition-colors text-[var(--text-muted)] ml-0.5">
+          <button className="p-2 rounded-xl hover:bg-[#0ae16b]/10 hover:text-[#0ae16b] transition-colors text-[var(--text-muted)] ml-0.5">
             <LogOut className="w-5 h-5" />
           </button>
         </Link>

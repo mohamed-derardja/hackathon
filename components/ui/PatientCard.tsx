@@ -66,7 +66,7 @@ export function PatientCard({ patient, index = 0, compact = false }: PatientCard
             whileHover={{ scale: 1.1 }}
             className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold shrink-0 ${
               patient.gender === 'F'
-                ? 'bg-[#F47C62]/15 text-[#F47C62]'
+                ? 'bg-[#0ae16b]/15 text-[#0ae16b]'
                 : 'bg-[var(--primary-teal)]/15 text-[var(--primary-teal)]'
             }`}
           >

@@ -11,7 +11,7 @@ import {
 
 const steps = [
   { id: 1, label: 'Patient Info', icon: User, color: 'var(--primary-teal)' },
-  { id: 2, label: 'Vital Signs', icon: Heart, color: '#F47C62' },
+  { id: 2, label: 'Vital Signs', icon: Heart, color: '#0ae16b' },
   { id: 3, label: 'Assessment', icon: ClipboardList, color: '#06b6d4' },
   { id: 4, label: 'Confirm', icon: CheckCircle2, color: '#10b981' },
 ];
@@ -49,7 +49,7 @@ export function TriageForm() {
         <p className="text-sm text-[var(--text-muted)] mb-6 font-medium">
           Patient <span className="font-bold text-[var(--primary-teal)]">{formData.name || 'Unknown'}</span> classified as{' '}
           <span className="font-bold capitalize" style={{
-            color: formData.urgency === 'critical' ? '#F47C62' : formData.urgency === 'severe' ? '#f59e0b' :
+            color: formData.urgency === 'critical' ? '#0ae16b' : formData.urgency === 'severe' ? '#f59e0b' :
               formData.urgency === 'moderate' ? 'var(--primary-teal)' : '#10b981'
           }}>{formData.urgency}</span>
         </p>
@@ -140,11 +140,11 @@ export function TriageForm() {
           {step === 2 && (
             <div className="space-y-5">
               <h3 className="text-lg font-bold text-[var(--text-main)] flex items-center gap-2">
-                <Heart className="w-5 h-5 text-[#F47C62]" /> Vital Signs
+                <Heart className="w-5 h-5 text-[#0ae16b]" /> Vital Signs
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {[
-                  { icon: Heart, label: 'Heart Rate', field: 'heartRate', unit: 'BPM', placeholder: '72', color: '#F47C62' },
+                  { icon: Heart, label: 'Heart Rate', field: 'heartRate', unit: 'BPM', placeholder: '72', color: '#0ae16b' },
                   { icon: Droplets, label: 'Blood Pressure', field: 'bloodPressure', unit: 'mmHg', placeholder: '120/80', color: 'var(--primary-teal)' },
                   { icon: Wind, label: 'O₂ Saturation', field: 'oxygenSat', unit: '%', placeholder: '98', color: '#06b6d4' },
                   { icon: Thermometer, label: 'Temperature', field: 'temperature', unit: '°C', placeholder: '37.0', color: '#f59e0b' },
@@ -182,7 +182,7 @@ export function TriageForm() {
                 <label className={labelClass}>Urgency Level (ESI Scale)</label>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                   {([
-                    { level: 'critical', label: 'Critical', desc: 'Life-threatening', color: '#F47C62', icon: AlertTriangle },
+                    { level: 'critical', label: 'Critical', desc: 'Life-threatening', color: '#0ae16b', icon: AlertTriangle },
                     { level: 'severe', label: 'Severe', desc: 'High risk', color: '#f59e0b', icon: Shield },
                     { level: 'moderate', label: 'Moderate', desc: 'Urgent', color: 'var(--primary-teal)', icon: ClipboardList },
                     { level: 'stable', label: 'Stable', desc: 'Non-urgent', color: '#10b981', icon: CheckCircle2 },
@@ -226,7 +226,7 @@ export function TriageForm() {
                     <p className="text-[11px] text-[var(--text-muted)] font-bold uppercase tracking-wider mb-1">{item.label}</p>
                     {'isUrgency' in item ? (
                       <p className="text-sm font-bold capitalize" style={{
-                        color: formData.urgency === 'critical' ? '#F47C62' : formData.urgency === 'severe' ? '#f59e0b' : formData.urgency === 'moderate' ? 'var(--primary-teal)' : '#10b981'
+                        color: formData.urgency === 'critical' ? '#0ae16b' : formData.urgency === 'severe' ? '#f59e0b' : formData.urgency === 'moderate' ? 'var(--primary-teal)' : '#10b981'
                       }}>{String(item.value)}</p>
                     ) : (
                       <p className="text-sm text-[var(--text-main)] font-mono font-medium">{String(item.value)}</p>
@@ -235,11 +235,11 @@ export function TriageForm() {
                 ))}
               </div>
               {formData.allergies && (
-                <div className="card p-4 border border-[#F47C62]/30 bg-[#F47C62]/5 shadow-none">
-                  <p className="text-[11px] text-[#F47C62] font-bold uppercase tracking-wider mb-1 flex items-center gap-1">
+                <div className="card p-4 border border-[#0ae16b]/30 bg-[#0ae16b]/5 shadow-none">
+                  <p className="text-[11px] text-[#0ae16b] font-bold uppercase tracking-wider mb-1 flex items-center gap-1">
                     <AlertTriangle className="w-3 h-3" /> Allergies
                   </p>
-                  <p className="text-sm text-[#F47C62] font-bold">{formData.allergies}</p>
+                  <p className="text-sm text-[#0ae16b] font-bold">{formData.allergies}</p>
                 </div>
               )}
               {formData.notes && (

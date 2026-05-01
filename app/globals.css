@@ -13,8 +13,8 @@
   --bg-card: #FFFFFF;
   
   /* Brand Colors */
-  --primary-teal: #166564;
-  --accent-coral: #F47C62;
+  --primary-teal: #096cb9;
+  --accent-coral: #0ae16b;
   --light-mint: #D4ECE8;
   
   /* Text Colors */
@@ -39,8 +39,8 @@
   /* Inherit light for now, or adapt specifically */
   --bg-main: #1A2225;
   --bg-card: #232D31;
-  --primary-teal: #219B99;
-  --accent-coral: #F47C62;
+  --primary-teal: #096cb9;
+  --accent-coral: #0ae16b;
   --light-mint: #2E4544;
   --text-main: #F1F5F5;
   --text-muted: #9BAEBC;
@@ -112,15 +112,15 @@
     gap: 8px;
   }
 
-  .btn-primary {
+   .btn-primary {
     background-color: var(--accent-coral);
     color: white;
     border: none;
-    box-shadow: 0 4px 14px rgba(244, 124, 98, 0.4);
+    box-shadow: 0 4px 14px rgba(10, 225, 107, 0.4);
   }
   .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(244, 124, 98, 0.5);
+    box-shadow: 0 6px 20px rgba(10, 225, 107, 0.5);
   }
 
   .btn-secondary {
@@ -258,7 +258,7 @@
 
   /* 3. Text Gradient Shift */
   .animate-text-shift {
-    background: linear-gradient(270deg, var(--primary-teal), var(--accent-coral), var(--primary-teal));
+    background: linear-gradient(270deg, var(--primary-teal), #19CAD9, var(--primary-teal));
     background-size: 200% 200%;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -437,7 +437,7 @@
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    background: linear-gradient(135deg, var(--primary-teal), #0D4544);
+    background: linear-gradient(135deg, var(--primary-teal), #19CAD9);
     color: white;
     font-size: 11px;
     font-weight: 800;
@@ -598,6 +598,16 @@
 }
 
 /* NEW Premium Animations */
+@keyframes pulse-ring-slow {
+  0% { transform: scale(0.5); opacity: 0; }
+  10% { opacity: 0.15; }
+  80% { opacity: 0; }
+  100% { transform: scale(3); opacity: 0; }
+}
+.animate-pulse-ring-slow {
+  animation: pulse-ring-slow 6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
 @keyframes gradient-rotate {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
