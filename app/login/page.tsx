@@ -1,7 +1,7 @@
 'use client';
 
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useEffect } from 'react';
+import { motion, AnimatePresence, useMotionValue, useTransform, useSpring } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 import { useTheme } from '@/components/ThemeProvider';
 import { DecryptedPasswordInput } from '@/components/ui/DecryptedPasswordInput';
@@ -52,6 +52,44 @@ export default function LoginPage() {
   const { theme, toggleTheme } = useTheme();
   const isDark = theme === 'dark';
 
+  // Parallax Logic
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const springX = useSpring(mouseX, { stiffness: 100, damping: 30 });
+  const springY = useSpring(mouseY, { stiffness: 100, damping: 30 });
+  const rotateX = useTransform(springY, [-300, 300], [5, -5]);
+  const rotateY = useTransform(springX, [-300, 300], [-5, 5]);
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left - rect.width / 2;
+    const y = e.clientY - rect.top - rect.height / 2;
+    mouseX.set(x);
+    mouseY.set(y);
+  };
+
+  const SplitText = ({ text, delay = 0 }: { text: string, delay?: number }) => {
+    return (
+      <span className="inline-block overflow-hidden">
+        {text.split('').map((char, i) => (
+          <motion.span
+            key={i}
+            initial={{ y: "100%" }}
+            animate={{ y: 0 }}
+            transition={{
+              delay: delay + i * 0.02,
+              duration: 0.5,
+              ease: [0.33, 1, 0.68, 1]
+            }}
+            className="inline-block whitespace-pre"
+          >
+            {char}
+          </motion.span>
+        ))}
+      </span>
+    );
+  };
+
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
@@ -61,11 +99,80 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen animate-mesh flex flex-col relative overflow-hidden transition-colors duration-500 bg-[var(--bg-main)]" style={{ perspective: '1000px' }}>
+    <div 
+      onMouseMove={handleMouseMove}
+      onMouseLeave={() => { mouseX.set(0); mouseY.set(0); }}
+      className="min-h-screen flex flex-col relative overflow-hidden transition-colors duration-500 bg-[var(--bg-main)] dot-grid"
+      style={{ perspective: '1200px' }}
+    >
       
       {/* Interactive Background Geometry */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+        {/* Animated Mesh Gradient Background */}
+        <div className="absolute inset-0 z-0 pointer-events-none animate-mesh opacity-80" />
+
+        {/* Heartbeat Pulse Effect */}
+        <div className="absolute inset-0 z-0 pointer-events-none flex items-center justify-center">
+          <div className="w-[1px] h-[1px] rounded-full bg-[var(--primary-teal)] opacity-0 animate-pulse-ring-slow" style={{ animationDuration: '4s' }} />
+          <div className="w-[1px] h-[1px] rounded-full bg-[var(--primary-teal)] opacity-0 animate-pulse-ring-slow delay-700" style={{ animationDuration: '4s' }} />
+        </div>
+
+        {/* Digital Vital Nodes (Floating Particles) */}
+        <div className="absolute inset-0 z-0 pointer-events-none">
+          {[...Array(15)].map((_, i) => (
+            <motion.div
+              key={i}
+              className="absolute w-2 h-2 rounded-full bg-[var(--primary-teal)] opacity-[0.2]"
+              animate={{
+                y: [0, -120, 0],
+                x: [0, 80, 0],
+                opacity: [0.1, 0.3, 0.1],
+                scale: [1, 2, 1],
+              }}
+              transition={{
+                duration: 8 + Math.random() * 8,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: Math.random() * 5,
+              }}
+              style={{
+                left: `${Math.random() * 100}%`,
+                top: `${Math.random() * 100}%`,
+              }}
+            />
+          ))}
+        </div>
         
+        {/* Organic Floating Bubbles */}
+        <div className="absolute inset-0 z-0 pointer-events-none">
+          {[...Array(6)].map((_, i) => (
+            <motion.div
+              key={`bubble-${i}`}
+              className="absolute rounded-full"
+              style={{
+                width: Math.random() * 150 + 50,
+                height: Math.random() * 150 + 50,
+                background: 'radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.2), rgba(25, 202, 217, 0.05))',
+                backdropFilter: 'blur(4px)',
+                border: '1px solid rgba(255, 255, 255, 0.1)',
+                left: `${Math.random() * 100}%`,
+                top: `${Math.random() * 100}%`,
+              }}
+              animate={{
+                y: [0, -40, 0],
+                x: [0, 30, 0],
+                rotate: [0, 180, 360],
+                scale: [1, 1.1, 1],
+              }}
+              transition={{
+                duration: 15 + Math.random() * 10,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+            />
+          ))}
+        </div>
+
         {/* Converging Orbs when password focused */}
         <motion.div 
           animate={{ 
@@ -115,18 +222,21 @@ export default function LoginPage() {
             y: 0,
             scale: isPasswordFocused ? 1.02 : 1
           }}
+          style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
           transition={{ type: "spring", stiffness: 300, damping: 20 }}
           className="w-full max-w-[450px] relative z-20"
         >
-          <div className="card border relative overflow-hidden transition-all duration-500" style={{
-            backgroundColor: 'var(--bg-card)',
+          <div className="card border relative overflow-hidden transition-all duration-500 glass-shine-container hero-glass" style={{
             borderColor: isPasswordFocused ? 'var(--primary-teal)' : 'var(--border-light)',
-            boxShadow: isPasswordFocused ? '0 20px 40px rgba(22, 101, 100, 0.1)' : 'var(--shadow-soft)',
+            boxShadow: isPasswordFocused ? '0 25px 50px rgba(9, 108, 185, 0.15)' : 'var(--shadow-soft)',
+            transform: 'translateZ(20px)'
           }}>
             
             {/* Header */}
             <div className="text-center mb-8">
-              <h1 className="text-3xl font-bold mb-2 text-[var(--text-main)]" style={{ fontFamily: 'Inter, sans-serif' }}>Welcome Back</h1>
+              <h1 className="text-3xl font-bold mb-2 text-[var(--text-main)]" style={{ fontFamily: 'Inter, sans-serif' }}>
+                <SplitText text="Welcome Back" delay={0.2} />
+              </h1>
               <p className="text-sm text-[var(--text-muted)]">Please sign in to access your dashboard.</p>
             </div>
 
